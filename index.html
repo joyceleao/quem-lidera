@@ -49,28 +49,38 @@
   :focus-visible{ outline:2px solid var(--txt); outline-offset:3px; }
 
   /* captação */
-  form h1{ margin-top:13vh; font-size:38px; line-height:.98; text-shadow:0 1px 20px rgba(4,12,16,.55); }
-  form .lead{ margin-top:14px; font-size:14.5px; line-height:1.45; color:var(--sub); }
-  .campos{ margin-top:10px; }
-  label{ display:block; font-size:13px; font-weight:500; color:var(--sub); margin:14px 0 0; }
+  /* início: só a ideia e o botão, como no teste dos Escuteiros */
+  .ini{ flex:1; display:flex; flex-direction:column; justify-content:flex-end; padding:40px 0 34px; }
+  .ini h1{ font-size:46px; line-height:.96; text-shadow:0 1px 20px rgba(4,12,16,.55); }
+  .ini .lead{ margin-top:22px; font-size:17px; line-height:1.5; color:#E4EAEC; max-width:22em; }
+  .ini .antes{ margin-top:22px; padding-top:20px; border-top:1px solid var(--borda); font-size:14.5px; line-height:1.5; color:var(--sub); }
+  .ini .antes b{ display:block; font-family:'Abhaya Libre',Georgia,serif; font-weight:400; font-size:24px; line-height:1.1; letter-spacing:-.01em; color:var(--calor); margin-bottom:8px; }
+  /* dados */
+  form{ padding-top:14px; }
+  form h2{ margin-top:22px; }
+  .campos{ margin-top:12px; }
+  label, .rot{ display:block; font-size:13px; font-weight:500; color:var(--sub); margin:20px 0 0; }
   label i{ font-style:normal; opacity:.75; }
   input[type=text],input[type=email],input[type=tel]{ width:100%; height:36px; font:inherit; font-size:18px; padding:2px 0 5px; border:0; border-bottom:1px solid rgba(248,247,244,.42); border-radius:0; background:transparent; color:var(--txt); caret-color:var(--txt); -webkit-appearance:none; appearance:none; transition:border-color .2s; }
   input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus{ outline:0; border-bottom-color:var(--calor); box-shadow:0 1px 0 var(--calor); }
   input:-webkit-autofill{ -webkit-text-fill-color:#F8F7F4; transition:background-color 9999s; }
-  .nota{ margin-top:14px; font-size:12.5px; line-height:1.38; color:var(--sub); }
-  .consente{ display:flex; gap:12px; align-items:flex-start; font-size:12.5px; line-height:1.38; font-weight:400; color:var(--sub); margin:10px 0 0; }
+  .rot{ margin-top:30px; font-size:15px; color:var(--txt); }
+  .escolhas{ margin-top:12px; display:flex; flex-direction:column; gap:10px; }
+  .escolha{ display:flex; gap:12px; align-items:center; margin:0; padding:15px 18px; border-radius:18px; background:var(--vidro); border:1px solid var(--borda); font-size:16px; font-weight:400; line-height:1.35; color:var(--txt); transition:background .2s ease, border-color .2s ease; }
+  .escolha input{ -webkit-appearance:none; appearance:none; flex:0 0 20px; width:20px; height:20px; border-radius:50%; border:1px solid rgba(248,247,244,.6); transition:border .15s ease, background .15s ease; }
+  .escolha input:checked{ border:6px solid #F8F7F4; background:#6E2428; }
+  .escolha:has(input:checked){ background:#6E2428; border-color:#6E2428; }
+  .nota{ margin-top:26px; font-size:12.5px; line-height:1.38; color:var(--sub); }
+  .consente{ display:flex; gap:12px; align-items:flex-start; font-size:12.5px; line-height:1.38; font-weight:400; color:var(--sub); margin:12px 0 0; }
   .consente input{ -webkit-appearance:none; appearance:none; width:20px; height:20px; flex:0 0 20px; border:1px solid rgba(248,247,244,.6); border-radius:6px; background:transparent; margin-top:-1px; transition:background .15s; }
   .consente input:checked{ border-color:#6E2428; background:#6E2428 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.5' fill='none' stroke='%23F8F7F4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
   .consente a, footer a{ color:inherit; }
   .erro{ color:#F6C1B8; font-size:14px; font-weight:500; margin-top:14px; }
-  form .btn{ margin-top:18px; }
+  form .btn{ margin-top:24px; }
   footer{ margin-top:26px; font-size:11.5px; line-height:1.5; color:var(--sub); opacity:.8; }
 
   /* perguntas */
-  .antes{ margin-top:26px; font-size:13.5px; line-height:1.5; color:var(--sub); }
-  .antes b{ display:block; font-family:'Abhaya Libre',Georgia,serif; font-weight:400; font-size:23px; line-height:1.1; letter-spacing:-.01em; color:var(--calor); margin-bottom:6px; }
   h2{ margin-top:34px; font-size:30px; line-height:1.06; }
-  .antes + h2{ margin-top:24px; }
   .opcoes{ margin-top:28px; display:flex; flex-direction:column; gap:12px; }
   .op{ display:block; position:relative; overflow:hidden; width:100%; text-align:left; background:var(--vidro); border:1px solid var(--borda); border-radius:18px; padding:17px 54px 17px 20px; color:var(--txt); font-size:16.5px; line-height:1.4; min-height:62px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); transition:color .25s ease, border-color .25s ease, transform .18s ease, box-shadow .25s ease; }
   /* ao escolher: o vinho enche a opção da esquerda para a direita e aparece o visto */
@@ -92,6 +102,7 @@
     .texto:hover{ color:var(--txt); }
     .folha .texto:hover{ color:#5B1E21; }
     .consente:hover input{ border-color:#F8F7F4; }
+    .escolha:hover{ border-color:var(--txt); }
   }
   .nav{ display:flex; justify-content:space-between; align-items:center; margin-top:18px; min-height:44px; }
   .texto{ background:none; border:0; color:var(--sub); font-size:13.5px; font-weight:500; text-decoration:underline; text-underline-offset:4px; padding:10px 6px; transition:color .2s ease; }
@@ -103,6 +114,7 @@
 
   /* resultado: as duas palavras sobre o céu, como no slide; a leitura numa folha clara que sobe de baixo */
   .res{ flex:1; display:flex; flex-direction:column; }
+  .res{ text-align:center; }
   .res small{ display:block; margin-top:30px; font-size:13px; color:var(--sub); }
   .pal{ font-size:60px; line-height:.94; margin-top:8px; }
   .pal + .pal{ margin-top:2px; color:#5B1E21; }
@@ -110,7 +122,15 @@
   .folha{ flex:1; display:flex; flex-direction:column; margin:28px -24px calc(-26px - env(safe-area-inset-bottom)); padding:8px 24px 0; background:rgba(250,249,247,.9); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); border-radius:30px 30px 0 0; box-shadow:0 -12px 40px rgba(15,42,53,.12); animation:sobe .7s .15s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes sobe{ from{ opacity:0; transform:translateY(40px); } to{ opacity:1; transform:none; } }
   /* três leituras, uma por linha: o nome à esquerda diz o que é, a frase lê-se à direita */
-  .frases{ display:flex; flex-direction:column; }
+  .folha{ text-align:left; }
+  .perc{ list-style:none; padding:14px 0 6px; }
+  .perc li{ padding:9px 0; }
+  .perc-l{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:7px; font-size:15px; color:#0F2A35; }
+  .perc-l strong{ font-family:'Abhaya Libre',Georgia,serif; font-weight:400; font-size:24px; line-height:1; color:#5B1E21; font-variant-numeric:tabular-nums; }
+  .perc-b{ height:6px; border-radius:3px; background:#E3EAEC; overflow:hidden; }
+  .perc-b i{ display:block; height:100%; width:0; border-radius:3px; background:#183A4A; transition:width .9s .5s cubic-bezier(.2,.7,.2,1); }
+  .perc li:first-child .perc-l{ font-weight:600; } .perc li:first-child .perc-b i{ background:#5B1E21; }
+  .frases{ display:flex; flex-direction:column; border-top:1px solid rgba(15,42,53,.12); margin-top:8px; }
   .frases div{ display:grid; grid-template-columns:86px 1fr; column-gap:14px; align-items:baseline; padding:18px 0; border-bottom:1px solid rgba(15,42,53,.12); }
   .frases div span{ font-size:13px; font-weight:600; line-height:1.3; color:#5B1E21; }
   .frases p{ margin:0; font-size:16.5px; line-height:1.42; color:#08181F; }
@@ -122,7 +142,7 @@
   .folha .btn-2{ background:#FAF9F7; color:#5B1E21; }
   .dito{ margin-top:10px; font-size:13.5px; text-align:center; color:#3E5560; }
   .pequeno{ margin-top:40px; font-size:14px; color:var(--sub); }
-  @media (max-height:700px){ form h1{ margin-top:4.5vh; font-size:33px; } form .lead{ margin-top:10px; font-size:14px; } label{ margin-top:10px; } input[type=text],input[type=email],input[type=tel]{ height:33px; } .nota{ margin-top:11px; } .consente{ margin-top:8px; } form .btn{ margin-top:14px; padding:16px 12px; font-size:15px; } .res small{ margin-top:20px; } .pal{ font-size:50px; } .pal.longo{ font-size:34px; }
+  @media (max-height:700px){ .ini h1{ font-size:40px; } .ini .lead{ font-size:16px; margin-top:18px; } .ini .antes{ margin-top:18px; padding-top:16px; } .res small{ margin-top:20px; } .pal{ font-size:50px; } .pal.longo{ font-size:34px; }
     .folha{ margin-top:20px; } .frases div{ padding:14px 0; } .frases p{ font-size:15.5px; } .frases div:first-child p{ font-size:20px; } .volta{ margin-top:16px; padding:13px 16px; }
     h2{ margin-top:26px; font-size:28px; } .opcoes{ margin-top:22px; gap:10px; } .op{ padding:15px 18px; min-height:58px; } }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } }
@@ -154,6 +174,11 @@ var CONFIG = {
   // Nome de cada tendência no ecrã, tal como está no documento da Vera.
   TENDENCIAS: { D:"Dominante", I:"Influente", S:"Estável", C:"Conforme ou Analítica" },
   FASES: { V:"Visão", ID:"Identidade", DE:"Decisão", A:"Ação" },
+  // Pergunta sobre liderança e negócio (PROVISÓRIO: validar com a Vera). null = não aparece.
+  LIDERA: {
+    pergunta: "Hoje, lideras pessoas no teu trabalho?",
+    opcoes: ["Tenho o meu próprio negócio", "Lidero uma equipa numa empresa ou organização", "Não lidero pessoas no trabalho"]
+  },
   // Consentimentos (PROVISÓRIO: alinhar com a política de privacidade da Vera)
   CONSENTE_RESULTADO: "Aceito que a Vera Portela use estes dados para me enviar o resultado deste diagnóstico.",
   CONSENTE_COMUNICACAO: "Aceito receber outras comunicações da Vera Portela.",
@@ -209,7 +234,7 @@ function calcular(perguntas, respostas) {
    ESTADO (guardado no telemóvel: quem interrompe retoma onde ficou)
    ============================================================ */
 var GUARDA = "vp-diagnostico-v1", TOTAL = PERGUNTAS.length;
-var estado = { ecra:"contacto", n:0, r:[], id:"", lead:null, fim:false, clique:false };
+var estado = { ecra:"inicio", n:0, r:[], id:"", lead:null, fim:false, clique:false };
 try { var g = JSON.parse(localStorage.getItem(GUARDA)); if (g && Array.isArray(g.r) && g.id) estado = g; } catch(e){}
 function guardar(){ try { localStorage.setItem(GUARDA, JSON.stringify(estado)); } catch(e){} }
 
@@ -233,10 +258,10 @@ function enviar(extra, tentativa){
    ECRÃS: captação > 13 perguntas > resultado curto
    ============================================================ */
 function desenhar(){
-  if (!estado.lead) estado.ecra = "contacto";
+  if (!estado.lead) estado.ecra = estado.ecra === "contacto" ? "contacto" : "inicio";
   else if (completo(estado.r) && estado.fim) estado.ecra = "resultado";
   else if (estado.ecra !== "pergunta") estado.ecra = "pergunta";
-  ({contacto:eContacto, pergunta:ePergunta, resultado:eResultado})[estado.ecra]();
+  ({inicio:eInicio, contacto:eContacto, pergunta:ePergunta, resultado:eResultado})[estado.ecra]();
   cenario();
 }
 
@@ -245,7 +270,7 @@ var LUZ = [0, .04, .08, .12, .16, .2, .24, .28, .8, .86, .91, .96, 1];
 function cenario(){
   var app = document.getElementById("app"), e = estado.ecra, n = Math.min(estado.n, TOTAL - 1);
   var luz = e === "resultado" ? 1 : e === "pergunta" ? LUZ[n] : 0, dia = luz > .5;
-  app.className = "app" + (e === "contacto" ? " cap" : "") + (dia ? " dia" : "");
+  app.className = "app" + (e === "inicio" ? " cap" : "") + (dia ? " dia" : "");
   app.style.setProperty("--dia", luz);
   document.getElementById("tema").content = dia ? "#DDE5E7" : "#0A1C24";
   document.documentElement.style.background = document.body.style.background = dia ? "#F4F3F0" : "#0A1C24";
@@ -255,34 +280,49 @@ function cenario(){
   $.classList.remove("entra"); void $.offsetWidth; $.classList.add("entra");
 }
 
+function eInicio(){
+  $.innerHTML =
+   '<div class="ini"><h1>Descobre o que está a liderar as tuas escolhas</h1>'+
+   '<p class="lead">Em cerca de 3 minutos vais descobrir a força a que recorres sob pressão e a fase da tua vida que poderá estar a pedir mais atenção.</p>'+
+   '<p class="antes"><b>Responde pela tua primeira reação.</b> Não escolhas aquilo que parece mais correto. Escolhe o que aparece naturalmente quando estás cansada, pressionada ou perante algo inesperado.</p></div>'+
+   '<button class="btn" id="b">Começar</button>'+
+   '<footer>Este diagnóstico é uma ferramenta de autoperceção baseada no DISC e no método VIDA. Não substitui uma avaliação psicológica ou clínica.</footer>';
+  document.getElementById("b").onclick = function(){ ir("contacto"); };
+}
+
 function eContacto(){
+  var q = CONFIG.LIDERA, hq = "";
+  if (q){
+    hq = '<p class="rot" id="rq">'+esc(q.pergunta)+'</p><div class="escolhas" role="radiogroup" aria-labelledby="rq">';
+    q.opcoes.forEach(function(o){ hq += '<label class="escolha"><input type="radio" name="q" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>'; });
+    hq += '</div>';
+  }
   var pol = CONFIG.PRIVACIDADE_URL ? ' <a href="'+esc(CONFIG.PRIVACIDADE_URL)+'" target="_blank" rel="noopener">Política de privacidade</a>.' : '';
   $.innerHTML =
    '<form id="f" novalidate>'+
-   '<h1>Descobre o que está a liderar as tuas escolhas</h1>'+
-   '<p class="lead">Em cerca de 3 minutos vais descobrir a força a que recorres sob pressão e a fase da tua vida que poderá estar a pedir mais atenção.</p>'+
    '<div class="campos"><label for="nome">Primeiro nome</label><input type="text" id="nome" autocomplete="given-name" autocapitalize="words" required>'+
    '<label for="email">Email</label><input type="email" id="email" autocomplete="email" inputmode="email" autocapitalize="off" required>'+
-   '<label for="whats">WhatsApp</label><input type="tel" id="whats" autocomplete="tel" inputmode="tel"></div>'+
+   '<label for="whats">WhatsApp</label><input type="tel" id="whats" autocomplete="tel" inputmode="tel"></div>'+ hq +
    '<p class="nota">O teu resultado completo será enviado para o contacto indicado.</p>'+
    '<label class="consente"><input type="checkbox" id="ok1"><span>'+esc(CONFIG.CONSENTE_RESULTADO)+pol+'</span></label>'+
    '<label class="consente"><input type="checkbox" id="ok2"><span>'+esc(CONFIG.CONSENTE_COMUNICACAO)+'</span></label>'+
    '<p class="erro" id="erro" hidden></p>'+
-   '<button class="btn" type="submit">Quero descobrir o que me está a liderar</button></form>'+
-   '<footer>Este diagnóstico é uma ferramenta de autoperceção baseada no DISC e no método VIDA. Não substitui uma avaliação psicológica ou clínica.</footer>';
+   '<button class="btn" type="submit">Quero descobrir o que me está a liderar</button></form>';
   var f = document.getElementById("f"), erro = document.getElementById("erro");
   f.onsubmit = function(ev){
     ev.preventDefault();
     var nome = f.nome.value.trim(), email = f.email.value.trim(), whats = f.whats.value.trim();
+    var sel = f.querySelector('input[name=q]:checked');
     var falta = !nome ? "Escreve o teu primeiro nome." :
                 !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "Confirma o teu email." :
+                (q && !sel) ? "Escolhe uma opção na pergunta sobre o teu trabalho." :
                 !f.ok1.checked ? "Para receberes o resultado, assinala a primeira autorização." : "";
     if (falta){ erro.textContent = falta; erro.hidden = false; return; }
     estado = { ecra:"pergunta", n:0, r:[], fim:false, clique:false,
                id: Date.now().toString(36) + Math.random().toString(36).slice(2,10),
                lead: { nome:nome } };
     // o contacto fica guardado aqui, antes da pergunta 1
-    enviar({ fase:"inicio", nome:nome, email:email, whatsapp:whats,
+    enviar({ fase:"inicio", nome:nome, email:email, whatsapp:whats, lidera: sel ? sel.value : "",
              consente_resultado:"sim", consente_comunicacao: f.ok2.checked ? "sim" : "não",
              evento: QS.ev || CONFIG.EVENTO, data_evento: QS.dt || CONFIG.DATA_EVENTO });
     ir("pergunta");
@@ -292,7 +332,6 @@ function eContacto(){
 function ePergunta(){
   if (estado.n >= TOTAL) estado.n = TOTAL - 1;
   var n = estado.n, p = PERGUNTAS[n], h = "";
-  if (n === 0) h += '<p class="antes"><b>Responde pela tua primeira reação.</b> Não escolhas aquilo que parece mais correto. Escolhe o que aparece naturalmente quando estás cansada, pressionada ou perante algo inesperado.</p>';
   h += '<h2>'+esc(p.q)+'</h2><div class="opcoes">';
   p.o.forEach(function(o, i){ h += '<button class="op'+(estado.r[n]===i?" sel":"")+'" data-i="'+i+'"><span>'+esc(o.t)+'</span></button>'; });
   h += '</div><div class="nav">'+(n>0?'<button class="link" id="v">Voltar</button>':'<span></span>')+
@@ -345,16 +384,30 @@ function fim(){
   ir("resultado");
 }
 
+// Percentagens inteiras que somam sempre 100 (método do maior resto), da maior para a menor. A tendência do resultado fica em primeiro.
+function percentagens(pontos, ordem, primeiro){
+  var total = ordem.reduce(function(t,k){ return t + pontos[k]; }, 0) || 1;
+  var L = ordem.map(function(k, i){ return { k:k, i:i, pct:Math.floor(pontos[k] * 100 / total), resto:(pontos[k] * 100) % total }; });
+  var falta = 100 - L.reduce(function(t,x){ return t + x.pct; }, 0);
+  L.slice().sort(function(a,b){ return b.resto - a.resto || a.i - b.i; }).slice(0, falta).forEach(function(x){ x.pct++; });
+  return L.sort(function(a,b){ return (b.k === primeiro) - (a.k === primeiro) || b.pct - a.pct || a.i - b.i; });
+}
 function eResultado(){
   var R = calcular(PERGUNTAS, estado.r), c = CURTOS[R.codigo];
-  var t = CONFIG.TENDENCIAS[R.disc], f = CONFIG.FASES[R.vida];
+  var t = CONFIG.TENDENCIAS[R.disc], f = CONFIG.FASES[R.vida], hp = '<ul class="perc">';
+  percentagens(R.pd, ORDEM_DISC, R.disc).forEach(function(x){
+    hp += '<li><div class="perc-l"><span>'+esc(CONFIG.TENDENCIAS[x.k])+'</span><strong>'+x.pct+'%</strong></div><div class="perc-b"><i data-w="'+x.pct+'"></i></div></li>';
+  });
+  hp += '</ul>';
   $.innerHTML =
    '<div class="res"><small>O teu resultado</small>'+
    '<p class="pal'+(t.length > 12 ? ' longo' : '')+'">'+esc(t)+'</p><p class="pal'+(t.length > 12 ? ' longo' : '')+'">+ '+esc(f)+'</p>'+
-   '<div class="folha"><div class="frases"><div><span>Força</span><p>'+esc(c.forca)+'</p></div><div><span>Ponto de atenção</span><p>'+esc(c.atencao)+'</p></div><div><span>Próximo movimento</span><p>'+esc(c.movimento)+'</p></div></div>'+
+   '<div class="folha">'+ hp +
+   '<div class="frases"><div><span>Força</span><p>'+esc(c.forca)+'</p></div><div><span>Ponto de atenção</span><p>'+esc(c.atencao)+'</p></div><div><span>Próximo movimento</span><p>'+esc(c.movimento)+'</p></div></div>'+
    '<p class="volta"><b>Guarda estas duas palavras e regressa ao palco.</b> A tua leitura completa já seguiu para o teu email.</p>'+
    '<div class="de-novo" id="dn"></div><div class="cta" id="passo"></div></div></div>';
   desenharPasso(); pedirRecomeco(true);
+  setTimeout(function(){ Array.prototype.forEach.call($.querySelectorAll(".perc-b i"), function(b){ b.style.width = b.getAttribute("data-w") + "%"; }); }, 30);
 }
 function desenharPasso(){      // a chamada nunca desaparece; depois do clique junta-se a confirmação
   var z = document.getElementById("passo"); if (!z) return;
