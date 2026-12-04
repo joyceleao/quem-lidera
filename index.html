@@ -40,10 +40,11 @@
 
   h1, h2, .pal, .serif{ font-family:'Abhaya Libre',Georgia,serif; font-weight:400; letter-spacing:-.02em; }
   button{ font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .btn{ display:block; width:100%; background:var(--sel-bg); color:var(--sel-tx); border:0; border-radius:999px; padding:18px 16px; font-size:15.5px; font-weight:600; text-align:center; text-decoration:none; transition:transform .12s ease, background .7s ease; }
-  .btn:active{ transform:scale(.985); }
+  .btn{ display:block; width:100%; background:var(--sel-bg); color:var(--sel-tx); border:0; border-radius:999px; padding:18px 16px; font-size:15.5px; font-weight:600; text-align:center; text-decoration:none; transition:transform .18s ease, box-shadow .25s ease, filter .2s ease, background .3s ease, color .3s ease, border-color .3s ease; }
+  .btn:active{ transform:scale(.975); }
   .btn-2{ background:transparent; color:var(--txt); border:1.5px solid currentColor; padding:15px 16px; font-size:15px; }
-  .link{ background:var(--vidro); border:1px solid var(--borda); border-radius:999px; color:var(--txt); font-size:14px; font-weight:500; padding:9px 18px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  .link{ background:var(--vidro); border:1px solid var(--borda); border-radius:999px; color:var(--txt); font-size:14px; font-weight:500; padding:9px 18px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); transition:transform .18s ease, border-color .2s ease; }
+  .link:active{ transform:scale(.96); }
   :focus-visible{ outline:2px solid var(--txt); outline-offset:3px; }
 
   /* captação */
@@ -70,9 +71,25 @@
   h2{ margin-top:34px; font-size:30px; line-height:1.06; }
   .antes + h2{ margin-top:24px; }
   .opcoes{ margin-top:28px; display:flex; flex-direction:column; gap:12px; }
-  .op{ display:block; width:100%; text-align:left; background:var(--vidro); border:1px solid var(--borda); border-radius:18px; padding:17px 20px; color:var(--txt); font-size:16.5px; line-height:1.4; min-height:62px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); transition:background .18s ease, color .18s ease, border-color .18s ease, transform .12s ease; }
-  .op:active{ transform:scale(.985); }
-  .op.sel{ background:var(--sel-bg); border-color:var(--sel-bg); color:var(--sel-tx); }
+  .op{ display:block; position:relative; overflow:hidden; width:100%; text-align:left; background:var(--vidro); border:1px solid var(--borda); border-radius:18px; padding:17px 54px 17px 20px; color:var(--txt); font-size:16.5px; line-height:1.4; min-height:62px; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); transition:color .25s ease, border-color .25s ease, transform .18s ease, box-shadow .25s ease; }
+  /* ao escolher: o vinho enche a opção da esquerda para a direita e aparece o visto */
+  .op::before{ content:""; position:absolute; inset:0; background:var(--sel-bg); transform:scaleX(0); transform-origin:left center; transition:transform .38s cubic-bezier(.3,.7,.2,1); z-index:0; }
+  .op::after{ content:""; position:absolute; right:18px; top:50%; width:20px; height:20px; margin-top:-10px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.6 3.6L15.5 6' fill='none' stroke='%23F8F7F4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; opacity:0; transform:scale(.6); transition:opacity .25s .15s ease, transform .3s .15s cubic-bezier(.3,1.4,.5,1); z-index:1; }
+  .op span{ position:relative; z-index:1; }
+  .op:active{ transform:scale(.98); }
+  .op.sel{ border-color:var(--sel-bg); color:var(--sel-tx); }
+  .op.sel::before{ transform:scaleX(1); }
+  .op.sel::after{ opacity:1; transform:scale(1); }
+  /* rato (computador): a opção e os botões respondem antes do clique */
+  @media (hover:hover){
+    .op:hover{ border-color:var(--txt); transform:translateY(-2px); box-shadow:0 10px 28px rgba(4,14,19,.22); }
+    .op:hover::before{ transform:scaleX(.022); }
+    .op.sel:hover::before{ transform:scaleX(1); }
+    .btn:hover{ transform:translateY(-2px); box-shadow:0 12px 30px rgba(91,30,33,.38); filter:brightness(1.1); }
+    .btn-2:hover{ background:#5B1E21; border-color:#5B1E21; color:#F8F7F4; box-shadow:0 12px 30px rgba(91,30,33,.25); filter:none; }
+    .link:hover{ border-color:var(--txt); transform:translateY(-1px); }
+    .consente:hover input{ border-color:#F8F7F4; }
+  }
   .nav{ display:flex; justify-content:space-between; align-items:center; margin-top:18px; min-height:44px; }
 
   /* resultado: as duas palavras sobre o céu, como no slide; a leitura numa folha clara que sobe de baixo */
@@ -262,7 +279,7 @@ function ePergunta(){
   var n = estado.n, p = PERGUNTAS[n], h = "";
   if (n === 0) h += '<p class="antes"><b>Responde pela tua primeira reação.</b> Não escolhas aquilo que parece mais correto. Escolhe o que aparece naturalmente quando estás cansada, pressionada ou perante algo inesperado.</p>';
   h += '<h2>'+esc(p.q)+'</h2><div class="opcoes">';
-  p.o.forEach(function(o, i){ h += '<button class="op'+(estado.r[n]===i?" sel":"")+'" data-i="'+i+'">'+esc(o.t)+'</button>'; });
+  p.o.forEach(function(o, i){ h += '<button class="op'+(estado.r[n]===i?" sel":"")+'" data-i="'+i+'"><span>'+esc(o.t)+'</span></button>'; });
   h += '</div><div class="nav">'+(n>0?'<button class="link" id="v">Voltar</button>':'<span></span>')+
        (respondida(estado.r[n]) ?'<button class="link" id="s">Continuar</button>':'<span></span>')+'</div>';
   $.innerHTML = h;
@@ -280,7 +297,7 @@ function ePergunta(){
       Array.prototype.forEach.call($.querySelectorAll(".op"), function(x){ x.classList.toggle("sel", x===b); });
       guardar();
       document.getElementById("barra").firstChild.style.width = Math.round((n + 1) / TOTAL * 100) + "%";
-      setTimeout(avancar, 320);
+      setTimeout(avancar, 480);
     };
   });
   var v = document.getElementById("v"); if (v) v.onclick = function(){ estado.n = n-1; ir("pergunta"); };
