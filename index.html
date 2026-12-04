@@ -10,8 +10,8 @@
 <style>
   /* Da noite ao amanhecer: abre na cena da capa da palestra e clareia a cada resposta até ao mar do fecho.
      Uma só família de título (Abhaya, peso regular, grande), formas arredondadas, nada de faixas nem caixas duras. */
-  .app{ --txt:#F8F7F4; --sub:#C3D0D5; --vidro:rgba(248,247,244,.09); --borda:rgba(248,247,244,.26); --sel-bg:#6E2428; --sel-tx:#F8F7F4; --calor:#F2B59B; --dia:0; }
-  .app.dia{ --txt:#08181F; --sub:#3E5560; --vidro:rgba(255,255,255,.74); --borda:rgba(15,42,53,.14); --sel-bg:#5B1E21; --sel-tx:#F8F7F4; --calor:#5B1E21; }
+  .app{ --txt:#F8F7F4; --sub:#C3D0D5; --vidro:rgba(248,247,244,.09); --borda:rgba(248,247,244,.34); --sel-bg:#6E2428; --sel-tx:#F8F7F4; --calor:#F2B59B; --dia:0; }
+  .app.dia{ --txt:#08181F; --sub:#3E5560; --vidro:rgba(255,255,255,.74); --borda:rgba(15,42,53,.22); --sel-bg:#5B1E21; --sel-tx:#F8F7F4; --calor:#5B1E21; }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ -webkit-text-size-adjust:100%; background:#0A1C24; }
   body{ background:#0A1C24; font-family:'Inter',system-ui,-apple-system,Arial,sans-serif; font-size:16.5px; line-height:1.5; min-height:100vh; min-height:100dvh; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
@@ -32,8 +32,9 @@
   header{ display:flex; justify-content:space-between; align-items:center; padding:20px 0 0; position:relative; z-index:2; }
   header svg{ height:13px; width:auto; display:block; }
   header span{ font-size:13px; color:var(--sub); transition:color .7s ease; font-variant-numeric:tabular-nums; }
-  .barra{ height:3px; border-radius:2px; background:var(--borda); margin-top:16px; position:relative; z-index:2; overflow:hidden; }
-  .barra i{ display:block; height:100%; width:0; border-radius:2px; background:var(--calor); transition:width .5s ease, background .7s ease; }
+  /* progresso: linha pontilhada; os pontos já percorridos acendem na cor quente */
+  .barra{ height:4px; margin-top:16px; position:relative; z-index:2; color:var(--borda); background:radial-gradient(circle,currentColor 1.6px,transparent 2px) 0 50%/9px 4px repeat-x; transition:color .7s ease; }
+  .barra i{ display:block; height:100%; width:0; color:var(--calor); background:radial-gradient(circle,currentColor 2px,transparent 2.4px) 0 50%/9px 4px repeat-x; transition:width .5s ease, color .7s ease; }
   main{ flex:1; display:flex; flex-direction:column; position:relative; z-index:1; }
   .entra{ animation:entra .42s cubic-bezier(.2,.7,.2,1) both; }
   @keyframes entra{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
@@ -86,11 +87,19 @@
     .op:hover::before{ transform:scaleX(.022); }
     .op.sel:hover::before{ transform:scaleX(1); }
     .btn:hover{ transform:translateY(-2px); box-shadow:0 12px 30px rgba(91,30,33,.38); filter:brightness(1.1); }
-    .btn-2:hover{ background:#5B1E21; border-color:#5B1E21; color:#F8F7F4; box-shadow:0 12px 30px rgba(91,30,33,.25); filter:none; }
+    .btn-2:hover, .folha .btn-2:hover{ background:#5B1E21; border-color:#5B1E21; color:#F8F7F4; box-shadow:0 12px 30px rgba(91,30,33,.25); filter:none; }
     .link:hover{ border-color:var(--txt); transform:translateY(-1px); }
+    .texto:hover{ color:var(--txt); }
+    .folha .texto:hover{ color:#5B1E21; }
     .consente:hover input{ border-color:#F8F7F4; }
   }
   .nav{ display:flex; justify-content:space-between; align-items:center; margin-top:18px; min-height:44px; }
+  .texto{ background:none; border:0; color:var(--sub); font-size:13.5px; font-weight:500; text-decoration:underline; text-underline-offset:4px; padding:10px 6px; transition:color .2s ease; }
+  .de-novo{ margin-top:10px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 14px; min-height:44px; font-size:13.5px; color:var(--sub); }
+  .nav + .de-novo{ align-self:center; margin-top:14px; padding:2px 14px; border-radius:22px; background:var(--vidro); border:1px solid var(--borda); color:var(--txt); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+  .nav + .de-novo .texto{ color:var(--txt); }
+  .folha .de-novo{ margin-top:12px; color:#3E5560; }
+  .folha .texto{ color:#3E5560; }
 
   /* resultado: as duas palavras sobre o céu, como no slide; a leitura numa folha clara que sobe de baixo */
   .res{ flex:1; display:flex; flex-direction:column; }
@@ -281,7 +290,8 @@ function ePergunta(){
   h += '<h2>'+esc(p.q)+'</h2><div class="opcoes">';
   p.o.forEach(function(o, i){ h += '<button class="op'+(estado.r[n]===i?" sel":"")+'" data-i="'+i+'"><span>'+esc(o.t)+'</span></button>'; });
   h += '</div><div class="nav">'+(n>0?'<button class="link" id="v">Voltar</button>':'<span></span>')+
-       (respondida(estado.r[n]) ?'<button class="link" id="s">Continuar</button>':'<span></span>')+'</div>';
+       (respondida(estado.r[n]) ?'<button class="link" id="s">Continuar</button>':'<span></span>')+'</div>'+
+       (n>0 ? '<div class="de-novo" id="dn"></div>' : '');
   $.innerHTML = h;
   var preso = false;
   function avancar(){
@@ -302,12 +312,30 @@ function ePergunta(){
   });
   var v = document.getElementById("v"); if (v) v.onclick = function(){ estado.n = n-1; ir("pergunta"); };
   var s = document.getElementById("s"); if (s) s.onclick = avancar;
+  pedirRecomeco(false);
+}
+
+// Recomeçar pede confirmação no próprio sítio, para um toque por engano não apagar as respostas.
+function pedirRecomeco(rever){
+  var z = document.getElementById("dn"); if (!z) return;
+  z.innerHTML = (rever ? '<button class="texto" id="rv">Rever as minhas respostas</button>' : '') + '<button class="texto" id="rc">Recomeçar</button>';
+  if (rever) document.getElementById("rv").onclick = function(){ estado.fim = false; estado.refeito = true; estado.n = TOTAL - 1; ir("pergunta"); };
+  document.getElementById("rc").onclick = function(){
+    z.innerHTML = '<span>Apagar as respostas e começar de novo?</span><button class="texto" id="rs">Sim, recomeçar</button><button class="texto" id="rn">Não</button>';
+    document.getElementById("rs").onclick = recomecar;
+    document.getElementById("rn").onclick = function(){ pedirRecomeco(rever); };
+  };
+}
+function recomecar(){          // o contacto mantém-se: a pessoa não volta a preencher os dados
+  if (estado.fim) estado.refeito = true;
+  estado.fim = false; estado.r = []; estado.n = 0;
+  ir("pergunta");
 }
 
 function fim(){
   var R = calcular(PERGUNTAS, estado.r);
   estado.fim = true;
-  enviar({ fase:"fim", codigo:R.codigo });
+  enviar({ fase:"fim", codigo:R.codigo, refeito: estado.refeito ? "sim" : "não" });
   ir("resultado");
 }
 
@@ -319,8 +347,8 @@ function eResultado(){
    '<p class="pal'+(t.length > 12 ? ' longo' : '')+'">'+esc(t)+'</p><p class="pal'+(t.length > 12 ? ' longo' : '')+'">+ '+esc(f)+'</p>'+
    '<div class="folha"><div class="frases"><div><span>Força</span><p>'+esc(c.forca)+'</p></div><div><span>Ponto de atenção</span><p>'+esc(c.atencao)+'</p></div><div><span>Próximo movimento</span><p>'+esc(c.movimento)+'</p></div></div>'+
    '<p class="volta">Guarda estas duas palavras e regressa ao palco. A tua leitura completa já seguiu para o teu email.</p>'+
-   '<div id="passo"></div></div></div>';
-  desenharPasso();
+   '<div id="passo"></div><div class="de-novo" id="dn"></div></div></div>';
+  desenharPasso(); pedirRecomeco(true);
 }
 function desenharPasso(){
   var z = document.getElementById("passo"); if (!z) return;
