@@ -155,8 +155,13 @@
    CONFIGURAÇÃO — o que muda de evento para evento fica aqui
    ============================================================ */
 var CONFIG = {
-  // Endereço /exec do Apps Script (folha Google da Vera). Vazio = pré-visualização: nada é guardado.
-  ENDPOINT: "",
+  // Endereço /exec do Apps Script que guarda os contactos. Vazio = pré-visualização: nada é guardado.
+  // Decisão da Joyce (04/12/2026): usar o mesmo script e a mesma folha do teste dos Escuteiros
+  // ("Tempo de Liderar · Contactos do teste DISC", aba Contactos; a aba "Leoas Talk" mostra só este evento).
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbzOHfI16Yl1umHQZR9HLnnrKCB9m7aFbF18C0WkTRqT7qelnCp7TxwIYx_g9BGkNFCZ/exec",
+  // "escuteiros" = formato que esse script antigo aceita (uma linha por pessoa, reescrita a cada envio).
+  // "novo" = formato do apps-script.gs desta pasta, para quando houver uma folha própria.
+  FORMATO: "escuteiros",
   // Campos ocultos. Podem vir no link: ?ev=nome-do-evento&dt=2026-12-05
   EVENTO: "Leoas Talk Lisboa",
   DATA_EVENTO: "2026-12-05",
@@ -240,8 +245,20 @@ function letras(){ var s = ""; for (var i=0;i<TOTAL;i++) s += respondida(estado.
 // Envia para a folha. Tenta de novo se a rede falhar (rede de hotel em dia de evento).
 function enviar(extra, tentativa){
   if (!CONFIG.ENDPOINT || !estado.id) return;
-  var d = { id:estado.id, respostas:letras() }, k;
-  for (k in (extra||{})) d[k] = extra[k];
+  var d, k;
+  if (CONFIG.FORMATO === "escuteiros"){
+    // O script antigo reescreve a linha inteira em cada envio: vão sempre os dados todos.
+    // O que não tem coluna própria segue na coluna "Pergunta qualificadora", separado por " | ".
+    var L = estado.lead; if (!L || !L.email) return;
+    var feito = estado.fim && completo(estado.r), R = feito ? calcular(PERGUNTAS, estado.r) : null;
+    d = { id:estado.id, evento:L.evento, consentimento:"sim", nome:L.nome, email:L.email, whatsapp:L.whatsapp || "",
+          qualificadora:[L.lidera || "-", "com:" + (L.com || "não"), R ? R.codigo : "-", letras(), "passo:" + (estado.clique ? "sim" : "não")].join(" | "),
+          fase: feito ? "fim" : "inicio" };
+    if (R){ d.resultado = R.disc; d.A = R.pd.D; d.B = R.pd.I; d.C = R.pd.S; d.D = R.pd.C; }
+  } else {
+    d = { id:estado.id, respostas:letras() };
+    for (k in (extra||{})) d[k] = extra[k];
+  }
   fetch(CONFIG.ENDPOINT, { method:"POST", mode:"no-cors", keepalive:true,
     headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(d) })
   .catch(function(){ tentativa = tentativa || 0; if (tentativa < 4) setTimeout(function(){ enviar(extra, tentativa+1); }, 1500 * (tentativa+1)); });
@@ -313,7 +330,8 @@ function eContacto(){
     if (falta){ erro.textContent = falta; erro.hidden = false; return; }
     estado = { ecra:"pergunta", n:0, r:[], fim:false, clique:false,
                id: Date.now().toString(36) + Math.random().toString(36).slice(2,10),
-               lead: { nome:nome } };
+               lead: { nome:nome, email:email, whatsapp:whats, lidera: sel ? sel.value : "", com: f.ok2.checked ? "sim" : "não",
+                       evento: QS.ev || CONFIG.EVENTO } };
     // o contacto fica guardado aqui, antes da pergunta 1
     enviar({ fase:"inicio", nome:nome, email:email, whatsapp:whats, lidera: sel ? sel.value : "",
              consente_resultado:"sim", consente_comunicacao: f.ok2.checked ? "sim" : "não",
@@ -385,7 +403,7 @@ function eResultado(){
    '<p class="pal'+(t.length > 12 ? ' longo' : '')+'">'+esc(t)+'</p><p class="pal'+(t.length > 12 ? ' longo' : '')+'">+ '+esc(f)+'</p>'+
    '<div class="folha">'+
    '<div class="frases"><div><span>Força</span><p>'+esc(c.forca)+'</p></div><div><span>Ponto de atenção</span><p>'+esc(c.atencao)+'</p></div><div><span>Próximo movimento</span><p>'+esc(c.movimento)+'</p></div></div>'+
-   '<p class="volta"><b>Guarda estas duas palavras e regressa ao palco.</b> A tua leitura completa já seguiu para o teu email.</p>'+
+   '<p class="volta"><b>Guarda estas duas palavras e regressa ao palco.</b> A tua leitura completa vai seguir para o teu email.</p>'+
    '<div class="de-novo" id="dn"></div><div class="cta" id="passo"></div></div></div>';
   desenharPasso(); pedirRecomeco(true);
 }
