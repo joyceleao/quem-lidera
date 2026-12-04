@@ -127,7 +127,12 @@
   .base .btn-2{ background:#FAF9F7; color:#5B1E21; }
   .base .de-novo{ margin-top:4px; min-height:38px; color:#3E5560; }
   .base .texto{ color:#3E5560; padding:8px 6px; }
-  .dito{ margin-top:10px; font-size:13.5px; text-align:center; color:#3E5560; }
+  /* depois do clique: o botão dá lugar a uma confirmação cheia, que não se confunde com «nada aconteceu» */
+  .feito{ display:flex; align-items:center; gap:14px; padding:14px 18px; border-radius:20px; background:#5B1E21; color:#F8F7F4; text-align:left; animation:feito .32s cubic-bezier(.3,1.3,.5,1) both; }
+  .feito i{ flex:0 0 34px; width:34px; height:34px; border-radius:50%; background:#F8F7F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.6 3.6L17.5 8' fill='none' stroke='%235B1E21' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+  .feito b{ display:block; font-family:'Abhaya Libre',Georgia,serif; font-weight:400; font-size:22px; line-height:1.05; letter-spacing:-.01em; }
+  .feito span{ display:block; margin-top:3px; font-size:14.5px; line-height:1.35; color:#EADFDD; }
+  @keyframes feito{ from{ opacity:0; transform:scale(.94); } to{ opacity:1; transform:none; } }
   .pequeno{ margin-top:40px; font-size:14px; color:var(--sub); }
   @media (max-height:700px){ .ini h1{ font-size:44px; } .ini .regra{ margin-top:24px; font-size:23px; } .res small{ margin-top:18px; } .pal{ font-size:52px; } .pal.longo{ font-size:34px; }
     .cartoes{ margin-top:20px; gap:8px; } .cartao{ padding:13px 16px 14px; } .cartao p{ font-size:15.5px; } .cartao:first-child{ padding:14px 16px 16px; } .cartao:first-child p{ font-size:22px; } .volta{ margin-top:8px; padding:13px 16px; }
@@ -174,7 +179,9 @@ var CONFIG = {
   // Consentimentos (PROVISÓRIO: alinhar com a política de privacidade da Vera)
   CONSENTE_RESULTADO: "Aceito que a Vera Portela use estes dados para me enviar o resultado deste diagnóstico.",
   CONSENTE_COMUNICACAO: "Aceito receber outras comunicações da Vera Portela.",
-  // Mostrado depois do clique no botão quando ainda não há candidatura (PROVISÓRIO)
+  // Mostrado depois do clique no botão quando ainda não há candidatura (PROVISÓRIO): título e o que acontece a seguir
+  CLIQUE_TITULO: "Ficou registado.",
+  CLIQUE_SEGUIR: "A Vera entra em contacto contigo.",
   CLIQUE_SEM_CANDIDATURA: "Ficou registado. A Vera entra em contacto contigo."
 };
 
@@ -400,10 +407,13 @@ function eResultado(){
    '<div class="base"><div id="passo"></div><div class="de-novo" id="dn"></div></div></div>';
   desenharPasso(); pedirRecomeco(true);
 }
-function desenharPasso(){      // a chamada nunca desaparece; depois do clique junta-se a confirmação
+function desenharPasso(){
   var z = document.getElementById("passo"); if (!z) return;
-  z.innerHTML = '<button class="btn btn-2" id="px">Quero perceber o meu próximo passo</button>'+
-    (estado.clique && !CONFIG.CANDIDATURA_URL ? '<p class="dito">'+esc(CONFIG.CLIQUE_SEM_CANDIDATURA)+'</p>' : '');
+  if (estado.clique && !CONFIG.CANDIDATURA_URL){      // já pediu: confirmação no lugar do botão
+    z.innerHTML = '<div class="feito" role="status"><i></i><div><b>'+esc(CONFIG.CLIQUE_TITULO)+'</b><span>'+esc(CONFIG.CLIQUE_SEGUIR)+'</span></div></div>';
+    return;
+  }
+  z.innerHTML = '<button class="btn btn-2" id="px">Quero perceber o meu próximo passo</button>';
   document.getElementById("px").onclick = proximoPasso;
 }
 function proximoPasso(){
