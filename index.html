@@ -55,29 +55,29 @@
   .ini .regra{ margin-top:30px; font-family:'Abhaya Libre',Georgia,serif; font-size:25px; line-height:1.08; letter-spacing:-.01em; color:var(--calor); }
   .ini .regra + p{ margin-top:8px; font-size:15.5px; line-height:1.45; color:#E4EAEC; }
   .tempo{ margin-bottom:14px; font-size:13.5px; text-align:center; color:var(--sub); }
-  /* dados */
-  form{ padding-top:14px; }
-  form h2{ margin-top:22px; }
-  .campos{ margin-top:12px; }
-  label, .rot{ display:block; font-size:13px; font-weight:500; color:var(--sub); margin:20px 0 0; }
-  label i{ font-style:normal; opacity:.75; }
-  input[type=text],input[type=email],input[type=tel]{ width:100%; height:36px; font:inherit; font-size:18px; padding:2px 0 5px; border:0; border-bottom:1px solid rgba(248,247,244,.42); border-radius:0; background:transparent; color:var(--txt); caret-color:var(--txt); -webkit-appearance:none; appearance:none; transition:border-color .2s; }
-  input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus{ outline:0; border-bottom-color:var(--calor); box-shadow:0 1px 0 var(--calor); }
-  input:-webkit-autofill{ -webkit-text-fill-color:#F8F7F4; transition:background-color 9999s; }
-  .rot{ margin-top:30px; font-size:15px; color:var(--txt); }
-  .escolhas{ margin-top:12px; display:flex; flex-direction:column; gap:10px; }
-  .escolha{ display:flex; gap:12px; align-items:center; margin:0; padding:15px 18px; border-radius:18px; background:var(--vidro); border:1px solid var(--borda); font-size:16px; font-weight:400; line-height:1.35; color:var(--txt); transition:background .2s ease, border-color .2s ease; }
-  .escolha input{ -webkit-appearance:none; appearance:none; flex:0 0 20px; width:20px; height:20px; border-radius:50%; border:1px solid rgba(248,247,244,.6); transition:border .15s ease, background .15s ease; }
-  .escolha input:checked{ border:6px solid #F8F7F4; background:#6E2428; }
-  .escolha:has(input:checked){ background:#6E2428; border-color:#6E2428; }
-  .nota{ margin-top:26px; font-size:12.5px; line-height:1.38; color:var(--sub); }
-  .consente{ display:flex; gap:12px; align-items:flex-start; font-size:12.5px; line-height:1.38; font-weight:400; color:var(--sub); margin:12px 0 0; }
-  .consente input{ -webkit-appearance:none; appearance:none; width:20px; height:20px; flex:0 0 20px; border:1px solid rgba(248,247,244,.6); border-radius:6px; background:transparent; margin-top:-1px; transition:background .15s; }
-  .consente input:checked{ border-color:#6E2428; background:#6E2428 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.5' fill='none' stroke='%23F8F7F4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+  /* dados: três blocos com ar entre eles (contacto, a pergunta, autorizações); campos e opções claros e sólidos, como nas perguntas */
+  form{ padding-top:30px; }
+  form h2{ margin:0; font-weight:400; font-size:27px; line-height:1.08; letter-spacing:-.02em; }
+  .campos{ margin-top:24px; display:flex; flex-direction:column; gap:16px; }
+  label{ display:block; font-size:14px; font-weight:500; color:#E4EAEC; }
+  input[type=text],input[type=email],input[type=tel]{ display:block; width:100%; height:54px; margin-top:7px; font:inherit; font-size:17px; padding:0 16px; border:1.5px solid transparent; border-radius:14px; background:#FBFAF8; color:#08181F; caret-color:#5B1E21; box-shadow:0 2px 10px rgba(4,14,19,.14); -webkit-appearance:none; appearance:none; transition:border-color .16s ease, box-shadow .16s ease; }
+  input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus{ outline:0; border-color:var(--calor); box-shadow:0 0 0 3px rgba(242,181,155,.28); }
+  input:-webkit-autofill{ -webkit-text-fill-color:#08181F; box-shadow:0 0 0 60px #FBFAF8 inset; }
+  .rot{ margin-top:38px; font-family:'Abhaya Libre',Georgia,serif; font-size:24px; line-height:1.1; letter-spacing:-.01em; color:var(--txt); }
+  .escolhas{ margin-top:14px; display:flex; flex-direction:column; gap:10px; }
+  .escolha{ display:flex; gap:14px; align-items:center; padding:15px 18px 15px 16px; min-height:58px; border-radius:16px; background:#FBFAF8; font-size:16.5px; font-weight:400; line-height:1.35; color:#08181F; box-shadow:0 2px 10px rgba(4,14,19,.14); transition:background .16s ease, color .16s ease, transform .12s ease; }
+  .escolha:active{ transform:scale(.985); }
+  .escolha input{ -webkit-appearance:none; appearance:none; flex:0 0 24px; width:24px; height:24px; margin:0; border-radius:50%; border:1.5px solid #B9C8CD; background:#fff; transition:background .16s ease, border-color .16s ease; }
+  .escolha.sel{ background:#5B1E21; color:#F8F7F4; }
+  .escolha.sel input{ border-color:#F8F7F4; background:#F8F7F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.6 3.6L17.5 8' fill='none' stroke='%235B1E21' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+  .aut{ margin-top:36px; padding-top:22px; border-top:1px solid var(--borda); display:flex; flex-direction:column; gap:16px; }
+  .consente{ display:flex; gap:14px; align-items:flex-start; font-size:14px; line-height:1.42; font-weight:400; color:#E4EAEC; }
+  .consente input{ -webkit-appearance:none; appearance:none; width:24px; height:24px; flex:0 0 24px; margin:0; border:1.5px solid rgba(248,247,244,.7); border-radius:7px; background:transparent; transition:background .15s, border-color .15s; }
+  .consente input:checked{ border-color:#F8F7F4; background:#F8F7F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.6 3.6L17.5 8' fill='none' stroke='%235B1E21' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat; }
   .consente a, footer a{ color:inherit; }
-  .erro{ color:#F6C1B8; font-size:14px; font-weight:500; margin-top:14px; }
-  form .btn{ margin-top:24px; }
-  footer{ margin-top:26px; font-size:11.5px; line-height:1.5; color:var(--sub); opacity:.8; }
+  .erro{ margin-top:22px; padding:12px 16px; border-radius:12px; background:rgba(246,193,184,.16); color:#F9CFC7; font-size:14.5px; font-weight:500; }
+  form .btn{ margin-top:26px; }
+  footer{ margin-top:28px; font-size:12px; line-height:1.5; color:var(--sub); opacity:.85; }
 
   /* perguntas */
   h2{ margin-top:34px; font-size:28px; font-weight:600; line-height:1.1; letter-spacing:-.01em; }
@@ -98,7 +98,7 @@
     .texto:hover{ color:var(--txt); }
     .base .texto:hover{ color:#5B1E21; }
     .consente:hover input{ border-color:#F8F7F4; }
-    .escolha:hover{ border-color:var(--txt); }
+    .escolha:hover{ transform:translateY(-2px); box-shadow:0 10px 26px rgba(4,14,19,.22); }
   }
   .nav{ display:flex; justify-content:space-between; align-items:center; margin-top:18px; min-height:44px; }
   .texto{ background:none; border:0; color:var(--sub); font-size:13.5px; font-weight:500; text-decoration:underline; text-underline-offset:4px; padding:10px 6px; transition:color .2s ease; }
@@ -310,16 +310,19 @@ function eContacto(){
   var pol = CONFIG.PRIVACIDADE_URL ? ' <a href="'+esc(CONFIG.PRIVACIDADE_URL)+'" target="_blank" rel="noopener">Política de privacidade</a>.' : '';
   $.innerHTML =
    '<form id="f" novalidate>'+
-   '<div class="campos"><label for="nome">Primeiro nome</label><input type="text" id="nome" autocomplete="given-name" autocapitalize="words" required>'+
-   '<label for="email">Email</label><input type="email" id="email" autocomplete="email" inputmode="email" autocapitalize="off" required>'+
-   '<label for="whats">WhatsApp</label><input type="tel" id="whats" autocomplete="tel" inputmode="tel"></div>'+ hq +
-   '<p class="nota">O teu resultado completo será enviado para o contacto indicado.</p>'+
-   '<label class="consente"><input type="checkbox" id="ok1"><span>'+esc(CONFIG.CONSENTE_RESULTADO)+pol+'</span></label>'+
-   '<label class="consente"><input type="checkbox" id="ok2"><span>'+esc(CONFIG.CONSENTE_COMUNICACAO)+'</span></label>'+
+   '<h2>O teu resultado completo será enviado para o contacto indicado.</h2>'+
+   '<div class="campos"><label for="nome">Primeiro nome<input type="text" id="nome" autocomplete="given-name" autocapitalize="words" required></label>'+
+   '<label for="email">Email<input type="email" id="email" autocomplete="email" inputmode="email" autocapitalize="off" required></label>'+
+   '<label for="whats">WhatsApp<input type="tel" id="whats" autocomplete="tel" inputmode="tel"></label></div>'+ hq +
+   '<div class="aut"><label class="consente"><input type="checkbox" id="ok1"><span>'+esc(CONFIG.CONSENTE_RESULTADO)+pol+'</span></label>'+
+   '<label class="consente"><input type="checkbox" id="ok2"><span>'+esc(CONFIG.CONSENTE_COMUNICACAO)+'</span></label></div>'+
    '<p class="erro" id="erro" hidden></p>'+
    '<button class="btn" type="submit">Quero descobrir o que me está a liderar</button></form>'+
    '<footer>Este diagnóstico é uma ferramenta de autoperceção baseada no DISC e no método VIDA. Não substitui uma avaliação psicológica ou clínica.</footer>';
   var f = document.getElementById("f"), erro = document.getElementById("erro");
+  Array.prototype.forEach.call(f.querySelectorAll(".escolha input"), function(r){
+    r.onchange = function(){ Array.prototype.forEach.call(f.querySelectorAll(".escolha"), function(l){ l.classList.toggle("sel", l.contains(r)); }); };
+  });
   f.onsubmit = function(ev){
     ev.preventDefault();
     var nome = f.nome.value.trim(), email = f.email.value.trim(), whats = f.whats.value.trim();
@@ -328,7 +331,7 @@ function eContacto(){
                 !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "Confirma o teu email." :
                 (q && !sel) ? "Escolhe uma opção na pergunta sobre o teu trabalho." :
                 !f.ok1.checked ? "Para receberes o resultado, assinala a primeira autorização." : "";
-    if (falta){ erro.textContent = falta; erro.hidden = false; return; }
+    if (falta){ erro.textContent = falta; erro.hidden = false; if (erro.scrollIntoView) erro.scrollIntoView({ block:"center", behavior:"smooth" }); return; }
     estado = { ecra:"pergunta", n:0, r:[], fim:false, clique:false,
                id: Date.now().toString(36) + Math.random().toString(36).slice(2,10),
                lead: { nome:nome, email:email, whatsapp:whats, lidera: sel ? sel.value : "", com: f.ok2.checked ? "sim" : "não",
